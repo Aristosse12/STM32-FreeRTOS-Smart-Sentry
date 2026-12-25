@@ -9,7 +9,7 @@ Ce projet est un système de contrôle d'accès et de détection d'intrusion. Il
 
 ## Fonctionnement et modes
 
-Le système gère trois états. Un appui sur le bouton fait défiler les modes dans l'ordre, tandis que le PC peut forcer un état précis en envoyant un caractère sur le port série (en version 2) :
+Le système gère trois états. En `version 1`, un appui sur le bouton fait défiler les modes dans l'ordre. En `version 2`, le PC pilote les modes par liaison série, tandis que le bouton physique agit comme un arrêt prioritaire : un premier appui coupe l'alarme et force le mode Pause (en bloquant les commandes du PC), et un second appui réarme la surveillance en mode Normal.
 
 • `Mode Normal`(`N`) : la LED verte sur `PB0` clignote toutes les 500 ms, le buzzer est coupé et l'afficheur indique `n`.   
 • `Mode Alerte` (`A`): la LED rouge sur `PB1` clignote rapidement toutes les 100 ms, le buzzer actif sur PB2 sonne et l'afficheur indique `A`.  
@@ -52,7 +52,7 @@ pip install -r requirements.txt
 python smart_sentry.py
 ```
 
-Une temporisation de 3 secondes maintient l'état actif (`P` ou `A`) en cas de perte brève du visage avant de repasser en mode Normal (`N`)
+Une temporisation de 3 secondes maintient l'état actif (`P` ou `A`) en cas de perte brève du visage avant de repasser en mode Normal (`N`) et un compteur exige 5 images consécutives avant de déclencher une alerte pour éviter les faux déclenchements (clignement des yeux).
 
 La caméra détecte les visages avec Haar Cascade et vérifie l'identité avec le modèle SFace de DeepFace : si le propriétaire est reconnu, le système passe en Pause (`P`). Si un inconnu est détecté ou qu'un mouvement important est repéré sans visage (cas d'un intrus masqué), le système passe en Alerte (`A`), filme la scène dans `smart_sentry.avi` et enregistre l'événement dans `journal_securite.csv`. Appuyer sur `q` permet de quitter proprement.
 
