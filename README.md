@@ -4,24 +4,24 @@ Ce projet est un système de contrôle d'accès et de détection d'intrusion. Il
 
 ## Organisation du dépôt
 
-• `v1-stm32-autonome` : la première version où le STM32 tourne seul et change d'état uniquement via le bouton poussoir (synchronisation par sémaphore binaire).
+• `v1-stm32-autonome` : la première version où le STM32 tourne seul et change d'état uniquement via le bouton poussoir (synchronisation par sémaphore binaire)\.
 • `v2-smart-sentry` : le système complet qui relie le microcontrôleur au PC via l'UART (les ordres du bouton et de la liaison série passent par une même queue).
 
 ## Fonctionnement et modes
 
 Le système gère trois états. Un appui sur le bouton fait défiler les modes dans l'ordre, tandis que le PC peut forcer un état précis en envoyant un caractère sur le port série (en version 2) :
 
-• `Mode Normal`(`N`) : la LED verte sur `PB0` clignote toutes les 500 ms, le buzzer est coupé et l'afficheur indique `n`.
-• `Mode Alerte` (`A`): la LED rouge sur `PB1` clignote rapidement toutes les 100 ms, le buzzer actif sur PB2 sonne et l'afficheur indique `A`.
-• `Mode Pause` (`P`) : la LED bleue sur `PB3` reste allumée fixe, le buzzer est coupé et l'afficheur indique `P`.
+• `Mode Normal`(`N`) : la LED verte sur `PB0` clignote toutes les 500 ms, le buzzer est coupé et l'afficheur indique `n`\.
+• `Mode Alerte` (`A`): la LED rouge sur `PB1` clignote rapidement toutes les 100 ms, le buzzer actif sur PB2 sonne et l'afficheur indique `A`\.
+• `Mode Pause` (`P`) : la LED bleue sur `PB3` reste allumée fixe, le buzzer est coupé et l'afficheur indique `P`\.
 
 ## Câblage sur la NUCLEO-L476RG
 
-• `PB0`, `PB1`, `PB3` : les trois `LED` d'état (verte, rouge, bleue), chacune en série avec sa résistance.
-• `PB2` : commande de la base d'un transistor NPN (via une résistance de 1 kΩ) pour alimenter le buzzer actif.
-• `PC0` à `PC6` : segments a à g de l'afficheur 7 segments (cathode commune 5011AS, avec une résistance par segment).
-• `PC10` : bouton poussoir relié au GND (résistance de pull-up interne activée).
-• `PA2`, `PA3` : liaison série USART2 configurée à 115200 bauds, reliée au PC via le ST-LINK.
+• `PB0`, `PB1`, `PB3` : les trois `LED` d'état (verte, rouge, bleue), chacune en série avec sa résistance\.
+• `PB2` : commande de la base d'un transistor NPN (via une résistance de 1 kΩ) pour alimenter le buzzer actif\.
+• `PC0` à `PC6` : segments a à g de l'afficheur 7 segments (cathode commune 5011AS, avec une résistance par segment)\.
+• `PC10` : bouton poussoir relié au GND (résistance de pull-up interne activée)\.
+• `PA2`, `PA3` : liaison série USART2 configurée à 115200 bauds, reliée au PC via le ST-LINK\.
 
 ## Architecture logicielle (FreeRTOS)
 
