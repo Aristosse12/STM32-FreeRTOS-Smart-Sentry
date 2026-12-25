@@ -4,6 +4,7 @@ import pandas as pd
 from deepface import DeepFace
 import serial
 from datetime import datetime
+import time 
 
 port = serial.Serial(port = "COM3", baudrate = 115200, timeout = 1)
 
@@ -29,6 +30,8 @@ journal = []
 etat = "N"
 i = 1
 
+dernier_evenement = time.time()
+
 while(1) :
     ret, frame = camera.read()
     if not ret :
@@ -46,6 +49,8 @@ while(1) :
     visages = detecteur.detectMultiScale(gris, scaleFactor = 1.1, minNeighbors = 8)
 
     if len(visages) > 0 : 
+        dernier_evenement = time.time()
+
         for (x, y, l, h) in visages : 
             visage_cam = frame[y : y + h, x : x + l]
             cv2.rectangle(frame, (x,y), (x + l, y + h), (0,0,255), 2) 
@@ -76,6 +81,8 @@ while(1) :
                 enregistreur.write(frame)
 
     elif pixels_bouges > 5000 :
+        dernier_evenement = time.time()
+
         if etat != "A" :
             port.write(b"A\n")
             etat = "A"
@@ -89,7 +96,7 @@ while(1) :
         enregistreur.write(frame)
 
     else :
-        if etat != "N" :
+        if etat != "N" and (time.time() - dernier_evenement > 3.0) :
             port.write(b"N\n")
             etat = "N"
 
@@ -97,6 +104,13 @@ while(1) :
         ligne_recue = port.readline().decode('utf-8').strip()
         if ligne_recue:
             print("[STM32] ->", ligne_recue)
+            
+            if "mode = ALERTE" in ligne_recue:
+                etat = "A"
+            elif "mode = PAUSE" in ligne_recue:
+                etat = "P"
+            elif "mode = NORMAL" in ligne_recue:
+                etat = "N"
 
     cv2.imshow("Camera", frame)
     if cv2.waitKey(1) & 0xFF == ord('q'):
