@@ -59,6 +59,5 @@ La caméra détecte les visages avec Haar Cascade et vérifie l'identité avec l
 
 ## Limites et évolutions possibles
 
-• Une photo présentée devant la caméra peut tromper la reconnaissance : ajouter une détection du vivant (clignement des yeux).  
-• Le script Python ignore actuellement les changements effectués avec le bouton physique : synchroniser l'état dans les deux sens en lisant les retours UART du STM32.  
+• Une photo présentée devant la caméra peut tromper la reconnaissance : ajouter une détection du vivant (clignement des yeux).   
 • Ajouter un module ESP32 pour envoyer des notifications d'alerte à distance.
