@@ -1,0 +1,13 @@
+# Données personnelles : ne jamais publier
+*.png
+*.jpg
+*.jpeg
+*.avi
+*.mp4
+*.csv
+
+# Fichiers générés
+__pycache__/
+.venv/
+Debug/
+Release/
