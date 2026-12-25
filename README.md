@@ -1,6 +1,6 @@
 # Smart Sentry : surveillance avec STM32, FreeRTOS et vision par ordinateur
 
-Système d'alarme réalisé sur NUCLEO-L476RG, en C avec FreeRTOS et les registres CMSIS (sans HAL), puis relié à un programme Python de reconnaissance faciale.
+Système hybride de contrôle d'accès biométrique et de détection d'intrusion combinant un microcontrôleur **STM32L476RG** programmé en **C Bare-Metal sous FreeRTOS** et un moteur de vision par ordinateur en **Python (OpenCV & DeepFace)**.
 
 ## Contenu
 
