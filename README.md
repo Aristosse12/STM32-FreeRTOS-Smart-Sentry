@@ -59,3 +59,16 @@ La caméra reconnaît le propriétaire (`P`), signale un intrus ou un mouvement 
 - Le mode peut osciller si le visage est perdu : ajouter une temporisation.
 - Le PC ignore les changements faits au bouton : synchroniser les deux.
 - Envoyer une notification à distance (ESP32).
+
+```text
+[ Webcam PC ] 
+      ├──► 1. OpenCV (Haar Cascade) : Détection faciale temps réel
+      ├──► 2. DeepFace (SFace)      : Authentification biométrique (Distance < 0.35)
+      ├──► 3. OpenCV (absdiff)      : Détection de mouvement (anti-masque / cagoule)
+      └──► 4. VideoWriter & Pandas  : Preuve vidéo (.avi) & journal d'audit horodaté (.csv)
+                  │
+                  ▼ (Liaison série UART @ 115200 bauds via PySerial)
+[ STM32L476RG (C Bare-Metal + FreeRTOS) ]
+      ├──► ISR USART2 & EXTI10 ──► [ queue_message ] ──► Tâche Contrôle (Priorité 3)
+      ├──► [ queue_led ]       ──► Tâche Actionneurs (Priorité 2 : LEDs, Buzzer, 7-Segments)
+      └──► [ queue_journal ]   ──► Tâche Télémétrie & Logs (Priorité 1, protégée par Mutex)
