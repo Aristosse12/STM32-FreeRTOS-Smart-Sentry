@@ -60,15 +60,9 @@ La caméra reconnaît le propriétaire (`P`), signale un intrus ou un mouvement 
 - Le PC ignore les changements faits au bouton : synchroniser les deux.
 - Envoyer une notification à distance (ESP32).
 
-```text
-[ Webcam PC ] 
-      ├──► 1. OpenCV (Haar Cascade) : Détection faciale temps réel
-      ├──► 2. DeepFace (SFace)      : Authentification biométrique (Distance < 0.35)
-      ├──► 3. OpenCV (absdiff)      : Détection de mouvement (anti-masque / cagoule)
-      └──► 4. VideoWriter & Pandas  : Preuve vidéo (.avi) & journal d'audit horodaté (.csv)
-                  │
-                  ▼ (Liaison série UART @ 115200 bauds via PySerial)
-[ STM32L476RG (C Bare-Metal + FreeRTOS) ]
-      ├──► ISR USART2 & EXTI10 ──► [ queue_message ] ──► Tâche Contrôle (Priorité 3)
-      ├──► [ queue_led ]       ──► Tâche Actionneurs (Priorité 2 : LEDs, Buzzer, 7-Segments)
-      └──► [ queue_journal ]   ──► Tâche Télémétrie & Logs (Priorité 1, protégée par Mutex)
+## ⚠️ Limites actuelles et pistes d'évolution
+
+- **Sécurité biométrique (Anti-spoofing) :** Une photo présentée devant la caméra peut tromper l'identification $\rightarrow$ *Évolution :* ajouter une détection du vivant (clignement des yeux ou micro-mouvements).
+- **Stabilité de la machine à états (Hystérésis) :** Le mode peut osciller si le visage est brièvement perdu par le capteur $\rightarrow$ *Évolution :* ajouter une temporisation de maintien (*hold timer*) avant de repasser en mode `NORMAL`.
+- **Cohérence d'état bidirectionnelle :** Le script Python ne met pas encore à jour son état interne lors d'un appui sur le bouton physique `PC10` $\rightarrow$ *Évolution :* parser les trames de retour `[ETAT]` du STM32 côté Python pour faire de la carte l'unique source de vérité.
+- **Architecture IoT multi-MCU :** Ajouter un module **ESP32** (via UART/SPI) pour envoyer des alertes temps réel à distance (MQTT, Telegram ou tableau de bord web).
