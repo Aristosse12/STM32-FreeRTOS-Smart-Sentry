@@ -17,7 +17,7 @@ Ce projet est un système de contrôle d'accès et de détection d'intrusion. Il
 
 Le système gère trois états. En `version 1`, un appui sur le bouton fait défiler les modes dans l'ordre. [Vidéo du test](images/video1.mp4)
 
-En `version 2`, le PC pilote les modes par liaison série, tandis que le bouton physique agit comme un arrêt prioritaire : un premier appui coupe l'alarme et force le mode Pause (en bloquant les commandes du PC), et un second appui réarme la surveillance en mode Normal. [Vidéo du test](video2.mp4)
+En `version 2`, le PC pilote les modes par liaison série, tandis que le bouton physique agit comme un arrêt prioritaire : un premier appui coupe l'alarme et force le mode Pause (en bloquant les commandes du PC), et un second appui réarme la surveillance en mode Normal. [Vidéo du test](images/video2.mp4)
 
 ## Câblage sur la NUCLEO-L476RG
 
