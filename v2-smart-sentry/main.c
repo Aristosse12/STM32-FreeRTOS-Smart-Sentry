@@ -80,6 +80,7 @@ void controle(void *pv)
 {
 	Mode_t m = NORMAL;
 	char message;
+	uint8_t verrou = 0;
 
 	while(1)
 	{
@@ -87,23 +88,24 @@ void controle(void *pv)
 		{
 			if(message == 'B')
 			{
-				if(m == NORMAL)
+				if(verrou == 0)
 				{
-					m = ALERTE;
-				}
-
-				else if(m == ALERTE)
-				{
+					verrou = 1;
 					m = PAUSE;
 				}
 
-				else if(m == PAUSE)
+				else
 				{
+					verrou = 0;
 					m = NORMAL;
 				}
+
+				mode = m;
+				xQueueSend(queue_led, &m, 0);
+				xQueueSend(queue_journal, &m ,0);
 			}
 
-			else
+			else if(verrou == 0)
 			{
 				if(message == 'N')
 				{
@@ -119,15 +121,16 @@ void controle(void *pv)
 				{
 					m = PAUSE;
 				}
-			}
 
 				mode = m;
 
 				xQueueSend(queue_led, &m, 0);
 				xQueueSend(queue_journal, &m ,0);
+
 			}
 
 		}
+	}
 }
 
 
