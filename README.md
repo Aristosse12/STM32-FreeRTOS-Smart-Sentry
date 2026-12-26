@@ -2,6 +2,8 @@
 
 Ce projet est un système de contrôle d'accès et de détection d'intrusion. Il associe une carte STM32L476RG programmée en C Bare-Metal sous FreeRTOS à un script Python (OpenCV et DeepFace) qui analyse le flux vidéo d'une webcam.
 
+![image_cablage](images/image2.jpg)
+
 ## Organisation du dépôt
 
 • `v1-stm32-autonome` : la première version où le STM32 tourne seul et change d'état uniquement via le bouton poussoir (synchronisation par sémaphore binaire).  
@@ -9,11 +11,13 @@ Ce projet est un système de contrôle d'accès et de détection d'intrusion. Il
 
 ## Fonctionnement et modes
 
-Le système gère trois états. En `version 1`, un appui sur le bouton fait défiler les modes dans l'ordre. En `version 2`, le PC pilote les modes par liaison série, tandis que le bouton physique agit comme un arrêt prioritaire : un premier appui coupe l'alarme et force le mode Pause (en bloquant les commandes du PC), et un second appui réarme la surveillance en mode Normal.
-
 • `Mode Normal`(`N`) : la LED verte sur `PB0` clignote toutes les 500 ms, le buzzer est coupé et l'afficheur indique `n`.   
 • `Mode Alerte` (`A`): la LED rouge sur `PB1` clignote rapidement toutes les 100 ms, le buzzer actif sur PB2 sonne et l'afficheur indique `A`.  
-• `Mode Pause` (`P`) : la LED bleue sur `PB3` reste allumée fixe, le buzzer est coupé et l'afficheur indique `P`.   
+• `Mode Pause` (`P`) : la LED bleue sur `PB3` reste allumée fixe, le buzzer est coupé et l'afficheur indique `P`.  
+
+Le système gère trois états. En `version 1`, un appui sur le bouton fait défiler les modes dans l'ordre.[Vidéo du test](video1.mp4)
+
+En `version 2`, le PC pilote les modes par liaison série, tandis que le bouton physique agit comme un arrêt prioritaire : un premier appui coupe l'alarme et force le mode Pause (en bloquant les commandes du PC), et un second appui réarme la surveillance en mode Normal. [Vidéo du test](video2.mp4)
 
 ## Câblage sur la NUCLEO-L476RG
 
@@ -56,6 +60,7 @@ Une temporisation de 3 secondes maintient l'état actif (`P` ou `A`) en cas de p
 
 La caméra détecte les visages avec Haar Cascade et vérifie l'identité avec le modèle SFace de DeepFace : si le propriétaire est reconnu, le système passe en Pause (`P`). Si un inconnu est détecté ou qu'un mouvement important est repéré sans visage (cas d'un intrus masqué), le système passe en Alerte (`A`), filme la scène dans `smart_sentry.avi` et enregistre l'événement dans `journal_securite.csv`. Appuyer sur `q` permet de quitter proprement.
 
+![journal_securite](images/journal.jpg)
 
 ## Limites et évolutions possibles
 
